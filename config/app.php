@@ -67,6 +67,8 @@ return [
 
     'timezone' => 'UTC',
 
+    'display_timezone' => env('DISPLAY_TIMEZONE', 'Europe/Sofia'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration
