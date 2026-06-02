@@ -28,7 +28,8 @@
                             <span class="badge bg-light text-dark">{{ $label }}</span>
                         @else
                             <a href="{{ route('lang.switch', $locale) }}"
-                               class="badge bg-secondary text-white text-decoration-none">{{ $label }}</a>
+                               class="badge bg-secondary text-white text-decoration-none"
+                            >{{ $label }}</a>
                         @endif
                     @endforeach
                 </li>

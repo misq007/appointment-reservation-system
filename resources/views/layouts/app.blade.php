@@ -9,22 +9,7 @@
 
     <link href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('vendor/line-awesome/css/line-awesome.min.css') }}">
-
-    <style>
-        body { background-color: #f8f9fa; }
-
-        .navbar-brand { font-weight: 600; }
-
-        .btn-outline--primary {
-            color: #0d6efd;
-            border-color: #0d6efd;
-        }
-        .btn-outline--primary:hover {
-            color: #fff;
-            background-color: #0d6efd;
-            border-color: #0d6efd;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('css/main.css') }}">
 
     @stack('style')
 </head>
@@ -52,7 +37,9 @@
 
     @include('partials._footer')
 
+    <script src="{{ asset('vendor/jquery.min.js') }}"></script>
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('js/main.js') }}"></script>
 
     @stack('scripts')
 </body>

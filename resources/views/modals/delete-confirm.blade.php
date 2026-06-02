@@ -25,29 +25,26 @@
 
 @push('scripts')
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const modal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+    $(function () {
+        const modal = new bootstrap.Modal($('#deleteConfirmModal')[0]);
 
-        document.addEventListener('click', function (e) {
-            const btn = e.target.closest('.confirmationBtn');
-            if (!btn) { return; }
+        $(document).on('click', '.confirmationBtn', function (e) {
             e.preventDefault();
+            const $btn = $(this);
 
-            document.getElementById('deleteConfirmQuestion').textContent = btn.dataset.question ?? '{{ __('Are you sure?') }}';
+            $('#deleteConfirmQuestion').text($btn.data('question') || '{{ __('Are you sure?') }}');
 
-            const datetimeEl = document.getElementById('deleteConfirmDatetime');
-            if (btn.dataset.datetime) {
-                document.getElementById('deleteConfirmDatetimeValue').textContent = btn.dataset.datetime;
-                datetimeEl.style.display = '';
+            const datetime = $btn.data('datetime');
+            if (datetime) {
+                $('#deleteConfirmDatetimeValue').text(datetime);
+                $('#deleteConfirmDatetime').show();
             } else {
-                datetimeEl.style.display = 'none';
+                $('#deleteConfirmDatetime').hide();
             }
 
-            document.getElementById('deleteConfirmBtn').onclick = function () {
-                const form = document.getElementById('deleteConfirmForm');
-                form.action = btn.dataset.action;
-                form.submit();
-            };
+            $('#deleteConfirmBtn').off('click').on('click', function () {
+                $('#deleteConfirmForm').attr('action', $btn.data('action')).submit();
+            });
 
             modal.show();
         });
