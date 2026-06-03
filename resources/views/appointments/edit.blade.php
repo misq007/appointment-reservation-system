@@ -68,10 +68,10 @@
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label class="form-label"><i class="las la-clock"></i> {{ __('Date and Time') }} <span class="text-danger">*</span></label>
-                            <input type="datetime-local" name="appointment_at"
-                                   class="form-control @error('appointment_at') is-invalid @enderror"
+                            <input type="text" name="appointment_at"
+                                   class="form-control @error('appointment_at') is-invalid @enderror datetime-picker"
                                    value="{{ old('appointment_at', $appointment->appointment_at->format('Y-m-d\TH:i')) }}"
-                                   min="{{ now()->format('Y-m-d\TH:i') }}">
+                                   data-min-date="{{ now()->format('Y-m-d\TH:i') }}">
                             @error('appointment_at')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror

@@ -9,6 +9,7 @@
 
     <link href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('vendor/line-awesome/css/line-awesome.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/flatpickr/css/flatpickr.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
 
     @stack('style')
@@ -39,6 +40,7 @@
 
     <script src="{{ asset('vendor/jquery.min.js') }}"></script>
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('vendor/flatpickr/js/flatpickr.min.js') }}"></script>
     <script src="{{ asset('js/main.js') }}"></script>
 
     @stack('scripts')

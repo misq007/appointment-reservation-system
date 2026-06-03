@@ -54,12 +54,13 @@
             <form method="GET" action="{{ route('appointments.index') }}" class="row g-3 align-items-end">
                 <div class="col-md-3">
                     <label class="form-label">{{ __('From date') }}</label>
-                    <input type="datetime-local" name="date_from" class="form-control"
+                    <input type="text" name="date_from" class="form-control datetime-picker"
                            value="{{ request('date_from') }}">
                 </div>
                 <div class="col-md-3">
                     <label class="form-label">{{ __('To date') }}</label>
-                    <input type="datetime-local" name="date_to" class="form-control" value="{{ request('date_to') }}">
+                    <input type="text" name="date_to" class="form-control datetime-picker"
+                           value="{{ request('date_to') }}">
                 </div>
                 <div class="col-md-3">
                     <label class="form-label">{{ __('EGN') }}</label>
