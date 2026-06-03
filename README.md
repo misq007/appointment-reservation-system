@@ -35,6 +35,29 @@ This runs `DatabaseSeeder`, creating 10 clients each with 1–4 upcoming appoint
 
 > **Development only** — the seeder inserts fake data and should never be run against a production database.
 
+### Environment variables (local)
+
+After copying `.env.example` to `.env`, set these values for local development:
+
+```dotenv
+APP_ENV=local
+APP_DEBUG=true
+LOG_LEVEL=debug
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=appointment_reservation_system
+DB_USERNAME=root
+DB_PASSWORD=
+
+# Runs jobs inline — no queue worker needed locally
+QUEUE_CONNECTION=sync
+
+# Rebuilds the Swagger docs on every request
+L5_SWAGGER_GENERATE_ALWAYS=true
+```
+
 ### Local development
 
 Serve the app, queue worker, logs, and Vite together with:
@@ -42,6 +65,25 @@ Serve the app, queue worker, logs, and Vite together with:
 ```bash
 composer dev
 ```
+
+## Queue Worker (Development)
+
+`.env.example` ships with `QUEUE_CONNECTION=sync`, which processes jobs inline — no worker needed. To test real queued behaviour locally, switch to the database driver and run a worker:
+
+1. Set `QUEUE_CONNECTION=database` in your `.env`.
+2. Run the worker:
+
+```bash
+php artisan queue:work database --tries=3
+```
+
+Use `queue:listen` instead if you want the worker to pick up code changes without restarting:
+
+```bash
+php artisan queue:listen database --tries=3
+```
+
+> `composer dev` already starts a `queue:listen` process alongside the web server, so no separate terminal is needed when using that command.
 
 ## Queue Worker (Production)
 
