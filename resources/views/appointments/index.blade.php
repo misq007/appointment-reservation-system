@@ -14,7 +14,7 @@
         ],
         ['attribute' => 'client',              'title' => __('Client'),       'content' => fn ($value) => $value->full_name],
         ['attribute' => 'client',              'title' => __('EGN'),          'content' => fn ($value) => $value->egn],
-        ['attribute' => 'notification_method', 'title' => __('Notification'), 'content' => fn ($value) => strtoupper($value)],
+        ['attribute' => 'notification_method', 'title' => __('Notification'), 'content' => fn ($value) => strtoupper($value->value)],
     ];
 
     $tableRowOptions = fn ($item) => $item->appointment_at->isPast()

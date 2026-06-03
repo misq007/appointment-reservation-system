@@ -17,7 +17,7 @@ $dateTimeBadge = fn ($value) => '<span class="badge bg-primary fw-normal"><i cla
 
 $upcomingColumns = [
     ['attribute' => 'appointment_at',      'title' => __('Date and Time'), 'content' => $dateTimeBadge],
-    ['attribute' => 'notification_method', 'title' => __('Notification'),  'content' => fn ($value) => strtoupper($value)],
+    ['attribute' => 'notification_method', 'title' => __('Notification'),  'content' => fn ($value) => strtoupper($value->value)],
     ['attribute' => 'description',         'title' => __('Description')],
 ];
 
@@ -87,7 +87,7 @@ $upcomingActions = [[
                     </dd>
 
                     <dt class="col-sm-5">{{ __('Notification') }}</dt>
-                    <dd class="col-sm-7">{{ strtoupper($appointment->notification_method) }}</dd>
+                    <dd class="col-sm-7">{{ strtoupper($appointment->notification_method->value) }}</dd>
 
                     <dt class="col-sm-5">{{ __('Description') }}</dt>
                     <dd class="col-sm-7">{{ $appointment->description ?? '—' }}</dd>

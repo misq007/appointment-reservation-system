@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\NotificationMethod;
 use App\Http\Requests\StoreAppointmentRequest;
 use App\Http\Requests\UpdateAppointmentRequest;
 use App\Models\Appointment;
@@ -32,7 +33,7 @@ class AppointmentController extends Controller
 
     public function create(): View
     {
-        $notificationMethods = $this->notificationService->availableMethods();
+        $notificationMethods = NotificationMethod::values();
 
         return view('appointments.create', compact('notificationMethods'));
     }
@@ -74,7 +75,7 @@ class AppointmentController extends Controller
     {
         $appointment->load('client');
 
-        $notificationMethods = $this->notificationService->availableMethods();
+        $notificationMethods = NotificationMethod::values();
 
         return view('appointments.edit', compact('appointment', 'notificationMethods'));
     }

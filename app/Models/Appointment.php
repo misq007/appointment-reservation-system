@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\NotificationMethod;
 use Carbon\Carbon;
 use Database\Factories\AppointmentFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -23,6 +24,14 @@ class Appointment extends Model
         'description',
         'notification_method',
     ];
+
+    /** @return array<string, string> */
+    protected function casts(): array
+    {
+        return [
+            'notification_method' => NotificationMethod::class,
+        ];
+    }
 
     protected function appointmentAt(): Attribute
     {

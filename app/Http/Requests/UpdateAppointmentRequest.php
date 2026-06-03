@@ -2,12 +2,13 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\NotificationMethod;
 use App\Models\Appointment;
-use App\Services\NotificationService;
 use Carbon\Carbon;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateAppointmentRequest extends FormRequest
 {
@@ -19,17 +20,15 @@ class UpdateAppointmentRequest extends FormRequest
     /** @return array<string, ValidationRule|array<mixed>|string> */
     public function rules(): array
     {
-        $availableMethods = implode(',', app(NotificationService::class)->availableMethods());
-
         return [
             'first_name' => ['required', 'string', 'max:100'],
             'last_name' => ['required', 'string', 'max:100'],
             'egn' => ['required', 'digits:10'],
-            'phone' => ['nullable', 'string', 'max:50', 'required_if:notification_method,sms', 'regex:/^\+?[0-9]{6,15}$/'],
-            'email' => ['nullable', 'email', 'max:255', 'required_if:notification_method,email'],
+            'phone' => ['nullable', 'string', 'max:50', 'required_if:notification_method,'.NotificationMethod::Sms->value, 'regex:/^\+?[0-9]{6,15}$/'],
+            'email' => ['nullable', 'email', 'max:255', 'required_if:notification_method,'.NotificationMethod::Email->value],
             'appointment_at' => ['required', 'date_format:Y-m-d\TH:i', 'after:now'],
             'description' => ['nullable', 'string'],
-            'notification_method' => ['required', "in:{$availableMethods}"],
+            'notification_method' => ['required', Rule::enum(NotificationMethod::class)],
         ];
     }
 

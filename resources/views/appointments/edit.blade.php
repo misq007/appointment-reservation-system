@@ -81,7 +81,7 @@
                             <select name="notification_method" class="form-select @error('notification_method') is-invalid @enderror">
                                 <option value="">{{ __('— select —') }}</option>
                                 @foreach($notificationMethods as $method)
-                                    <option value="{{ $method }}" {{ old('notification_method', $appointment->notification_method) === $method ? 'selected' : '' }}>
+                                    <option value="{{ $method }}" {{ old('notification_method', $appointment->notification_method->value) === $method ? 'selected' : '' }}>
                                         {{ strtoupper($method) }}
                                     </option>
                                 @endforeach
