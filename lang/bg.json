@@ -45,5 +45,6 @@
     "The appointment date must be in the future.": "Датата на часа трябва да е в бъдещето.",
     "Invalid date and time format.": "Невалиден формат на дата и час.",
     "The EGN must contain exactly 10 digits.": "ЕГН-то трябва да съдържа точно 10 цифри.",
-    "This time slot is already booked.": "Този часови слот вече е зает."
+    "This time slot is already booked.": "Този часови слот вече е зает.",
+    "Appointments must be at least 30 minutes apart.": "Часовете трябва да са на поне 30 минути един от друг."
 }

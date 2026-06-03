@@ -48,6 +48,12 @@ class StoreAppointmentRequest extends FormRequest
 
             if (Appointment::where('appointment_at', $utc)->exists()) {
                 $validator->errors()->add('appointment_at', __('This time slot is already booked.'));
+
+                return;
+            }
+
+            if (Appointment::withinWindow($utc)->exists()) {
+                $validator->errors()->add('appointment_at', __('Appointments must be at least 30 minutes apart.'));
             }
         });
     }

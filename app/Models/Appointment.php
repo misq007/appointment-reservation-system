@@ -60,6 +60,17 @@ class Appointment extends Model
         $query->when($egn, fn ($q) => $q->whereHas('client', fn ($q) => $q->where('egn', $egn)));
     }
 
+    /**
+     * Matches appointments strictly within $minutes of $utc (exclusive endpoints).
+     * Exactly $minutes apart is allowed; anything less is not.
+     */
+    public function scopeWithinWindow(Builder $query, Carbon $utc, int $minutes = 30): void
+    {
+        $query
+            ->where('appointment_at', '>', $utc->copy()->subMinutes($minutes))
+            ->where('appointment_at', '<', $utc->copy()->addMinutes($minutes));
+    }
+
     public function client(): BelongsTo
     {
         return $this->belongsTo(Client::class);
