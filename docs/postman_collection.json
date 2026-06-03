@@ -1,0 +1,105 @@
+{
+    "info": {
+        "name": "Appointment Reservation System",
+        "description": "REST API for managing appointments.\n\nAll date-times in responses are ISO 8601 with timezone offset.\nInput `appointment_at` must be local time in `Y-m-dTH:i` format (e.g. `2026-07-15T10:00`).\n\nNotification methods: `email`, `sms`.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://appointment-reservation-system.test/api/v1",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "List appointments",
+            "request": {
+                "method": "GET",
+                "header": [
+                    { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/appointments?page=1&per_page=15",
+                    "host": ["{{base_url}}"],
+                    "path": ["appointments"],
+                    "query": [
+                        { "key": "page", "value": "1", "description": "Page number" },
+                        { "key": "per_page", "value": "15", "description": "Results per page (default: 15)" },
+                        { "key": "date_from", "value": "2026-06-01T08:00", "description": "Filter from local date-time (Y-m-dTH:i)", "disabled": true },
+                        { "key": "date_to", "value": "2026-06-30T23:59", "description": "Filter to local date-time (Y-m-dTH:i)", "disabled": true },
+                        { "key": "egn", "value": "1234567890", "description": "Filter by client 10-digit EGN", "disabled": true }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Create appointment",
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"first_name\": \"John\",\n    \"last_name\": \"Doe\",\n    \"egn\": \"1234567890\",\n    \"phone\": \"+359888123456\",\n    \"email\": \"john.doe@example.com\",\n    \"appointment_at\": \"2026-07-15T10:00\",\n    \"description\": \"Regular checkup\",\n    \"notification_method\": \"email\"\n}",
+                    "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                    "raw": "{{base_url}}/appointments",
+                    "host": ["{{base_url}}"],
+                    "path": ["appointments"]
+                }
+            }
+        },
+        {
+            "name": "Get appointment",
+            "request": {
+                "method": "GET",
+                "header": [
+                    { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/appointments/1",
+                    "host": ["{{base_url}}"],
+                    "path": ["appointments", "1"]
+                }
+            }
+        },
+        {
+            "name": "Update appointment",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    { "key": "Accept", "value": "application/json" },
+                    { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"first_name\": \"John\",\n    \"last_name\": \"Doe\",\n    \"egn\": \"1234567890\",\n    \"phone\": \"+359888123456\",\n    \"email\": \"john.doe@example.com\",\n    \"appointment_at\": \"2026-07-16T11:00\",\n    \"description\": \"Follow-up visit\",\n    \"notification_method\": \"sms\"\n}",
+                    "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                    "raw": "{{base_url}}/appointments/1",
+                    "host": ["{{base_url}}"],
+                    "path": ["appointments", "1"]
+                }
+            }
+        },
+        {
+            "name": "Delete appointment",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    { "key": "Accept", "value": "application/json" }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/appointments/1",
+                    "host": ["{{base_url}}"],
+                    "path": ["appointments", "1"]
+                }
+            }
+        }
+    ]
+}
