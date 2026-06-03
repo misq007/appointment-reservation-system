@@ -1,33 +1,116 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Appointments Reservation System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A system for booking and managing client appointments. Appointments can be created, viewed, edited, and cancelled through a web interface, and each booking automatically sends the client a confirmation by email or SMS. The same data is exposed through a versioned REST API.
 
-## About Laravel
+**Built with:** Laravel 13 · MySQL · Blade + Bootstrap · [Pest](https://pestphp.com/) for testing.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Installation Instructions
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Requirements:** PHP 8.3+, Composer, and a MySQL database.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+> Create the MySQL database (default name `appointment_reservation_system`) and adjust the `DB_*` values in `.env` before the migrations run — otherwise use the manual steps below so you can edit `.env` first.
 
-## Learning Laravel
+```sql
+CREATE DATABASE IF NOT EXISTS `appointment_reservation_system` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+composer install           # install PHP dependencies
+cp .env.example .env       # create the environment file
+php artisan key:generate   # generate the application key
+php artisan migrate        # create the database schema
+```
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Sample data (development only)
+
+To populate the database with sample clients and appointments for local testing:
+
+```bash
+php artisan db:seed
+```
+
+This runs `DatabaseSeeder`, creating 10 clients each with 1–4 upcoming appointments. To wipe and reseed from scratch, use `php artisan migrate:fresh --seed`.
+
+> **Development only** — the seeder inserts fake data and should never be run against a production database.
+
+### Local development
+
+Serve the app, queue worker, logs, and Vite together with:
+
+```bash
+composer dev
+```
+
+## Queue Worker (Production)
+
+Appointment confirmation notifications (email and SMS) implement `ShouldQueue`, so they are dispatched to the queue and delivered by a worker rather than during the web request. This keeps booking responses fast and gives notifications automatic retries.
+
+- **Local development:** `.env.example` ships with `QUEUE_CONNECTION=sync`, which runs notifications inline — no worker required.
+- **Production:** set `QUEUE_CONNECTION=database` (the `jobs`, `job_batches`, and `failed_jobs` tables ship with the default migrations) and run a worker process. Permanently failed jobs land in `failed_jobs` and can be inspected with `php artisan queue:failed`.
+
+### Supervisor
+
+[Supervisor](http://supervisord.org/) keeps the worker running and restarts it if it dies. Install it (`sudo apt install supervisor`) and create `/etc/supervisor/conf.d/appointment-worker.conf`:
+
+```ini
+[program:appointment-worker]
+process_name=%(program_name)s_%(process_num)02d
+command=php /path/to/appointment-reservation-system/artisan queue:work database --sleep=3 --tries=3 --max-time=3600
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+user=www-data
+numprocs=2
+redirect_stderr=true
+stdout_logfile=/path/to/appointment-reservation-system/storage/logs/worker.log
+stopwaitsecs=3600
+```
+
+Then load and start it:
+
+```bash
+sudo supervisorctl reread
+sudo supervisorctl update
+sudo supervisorctl start appointment-worker:*
+```
+
+After every deploy, tell the running workers to restart so they pick up the new code:
+
+```bash
+php artisan queue:restart
+```
+
+## API Documentation (Swagger)
+
+The API docs are served by [l5-swagger](https://github.com/DEDOC/l5-swagger) at `/api/docs`, built from the `#[OA\*]` annotations in `app/`. The generated `storage/api-docs/api-docs.json` is **not** committed — it is a build artifact.
+
+- **Local development:** `.env.example` ships with `L5_SWAGGER_GENERATE_ALWAYS=true`, so the docs are rebuilt on every request — no manual step needed.
+- **Production:** set `L5_SWAGGER_GENERATE_ALWAYS=false` and regenerate the docs once on each deploy, otherwise `/api/documentation` will error because the JSON file is missing:
+
+```bash
+php artisan l5-swagger:generate
+```
+
+## Testing
+
+The test suite uses [Pest](https://pestphp.com/). Run all tests with:
+
+```bash
+php artisan test
+```
+
+Useful variations:
+
+- **Compact output:** `php artisan test --compact`
+- **A single file or test by name:** `php artisan test --filter=AppointmentRateLimitTest`
+- **Only the feature/unit suite:** `php artisan test tests/Feature`
+
+Tests run against an in-memory SQLite database (configured in `phpunit.xml`), so they never touch your local data.
+
+---
 
 ## Agentic Development
 
@@ -40,19 +123,3 @@ php artisan boost:install
 ```
 
 Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
